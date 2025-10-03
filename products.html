@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منتجاتنا - بسبوسة أم حسن</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>قائمة المنتجات</h1>
+
+    <div class="product" data-product-name="بسبوسة كلاسيك">
+        <img src="images/basbousa1.jpg" alt="بسبوسة كلاسيك">
+        <h3>بسبوسة كلاسيك</h3>
+        <p class="price">3 ريال</p>
+        
+        <p class="min-order-notice">الحد الادنى لطلب 10 حبات</p>
+        
+        <div class="quantity-control">
+            <button class="quantity-btn minus-btn" data-target="quantity-classic">-</button>
+            <span class="quantity-display" id="quantity-classic">0</span>
+            <button class="quantity-btn plus-btn" data-target="quantity-classic">+</button>
+        </div>
+
+        <a href="#" target="_blank" class="whatsapp-link" id="whatsapp-link-classic" data-product-key="classic">اطلب عبر واتساب</a>
+    </div>
+
+    <div class="product" data-product-name="بسبوسة باللوتس">
+        <img src="images/basbousa2.jpg" alt="بسبوسة باللوتس">
+        <h3>بسبوسة باللوتس</h3>
+        <p class="price">4 ريال</p>
+
+        <p class="min-order-notice">الحد الادنى لطلب 10 حبات</p>
+
+        <div class="quantity-control">
+            <button class="quantity-btn minus-btn" data-target="quantity-lotus">-</button>
+            <span class="quantity-display" id="quantity-lotus">0</span>
+            <button class="quantity-btn plus-btn" data-target="quantity-lotus">+</button>
+        </div>
+
+        <a href="#" target="_blank" class="whatsapp-link" id="whatsapp-link-lotus" data-product-key="lotus">اطلب عبر واتساب</a>
+    </div>
+    
+    <div class="product" data-product-name="بسبوسة سجنتشر ">
+        <img src="images/basbousa3.jpg" alt="بسبوسة سجنتشر">
+        <h3>بسبوسة سجنتشر</h3>
+        <p class="price">4 ريال</p>
+        
+        <p class="min-order-notice">الحد الادنى لطلب 10 حبات</p>
+
+        <div class="quantity-control">
+            <button class="quantity-btn minus-btn" data-target="quantity-cream">-</button>
+            <span class="quantity-display" id="quantity-cream">0</span>
+            <button class="quantity-btn plus-btn" data-target="quantity-cream">+</button>
+        </div>
+
+        <a href="#" target="_blank" class="whatsapp-link" id="whatsapp-link-cream" data-product-key="cream">اطلب عبر واتساب</a>
+    </div>
+
+    <div class="product" data-product-name="بسبوسة بالنوتيلا">
+        <img src="images/basbousa4.jpg" alt="بسبوسة بالنوتيلا">
+        <h3>بسبوسة بالنوتيلا</h3>
+        <p class="price">4 ريال</p>
+        
+        <p class="min-order-notice">الحد الادنى لطلب 10 حبات</p>
+
+        <div class="quantity-control">
+            <button class="quantity-btn minus-btn" data-target="quantity-nutella">-</button>
+            <span class="quantity-display" id="quantity-nutella">0</span>
+            <button class="quantity-btn plus-btn" data-target="quantity-nutella">+</button>
+        </div>
+
+        <a href="#" target="_blank" class="whatsapp-link" id="whatsapp-link-nutella" data-product-key="nutella">اطلب عبر واتساب</a>
+    </div>
+
+    <a href="index.html" class="home-btn">🏠 العودة للرئيسية</a>
+
+    <audio id="sparkleSound" src="sounds/magic-chime.mp3" preload="auto"></audio>
+    <audio id="clickSound" src="sounds/button-click.mp3" preload="auto"></audio>
+
+    <script>
+        const sparkleAudio = document.getElementById('sparkleSound');
+        const clickAudio = document.getElementById('clickSound');
+        
+        // منطق تشغيل صوت الترحيب (مرة واحدة لكل عملية دخول/تحميل صفحة)
+        let hasSparklePlayed = false; 
+        window.addEventListener('load', () => {
+          if (!hasSparklePlayed) {
+              sparkleAudio.play().then(() => {
+                  hasSparklePlayed = true;
+              }).catch(() => {});
+          }
+        });
+
+
+        // =========================================================================
+        // منطق التحكم بالكمية وتحديث رابط واتساب
+        // =========================================================================
+        
+        const WA_PHONE = '966565046505';
+
+        // دالة لتحديث رابط الواتساب بناءً على الكمية المختارة
+        function updateWhatsAppLink(productKey) {
+            const displayElement = document.getElementById(`quantity-${productKey}`);
+            const linkElement = document.getElementById(`whatsapp-link-${productKey}`);
+            
+            if (!displayElement ||!linkElement) return;
+
+            const quantity = parseInt(displayElement.textContent);
+            // العثور على اسم المنتج من الحاوية الأصلية
+            const productContainer = linkElement.closest('.product');
+            const productName = productContainer.getAttribute('data-product-name');
+            
+            // تهيئة الرسالة: أريد [اسم المنتج][الكمية] حبة
+            const message = encodeURIComponent(`أريد ${productName} ${quantity} حبة`);
+            linkElement.href = `https://wa.me/${WA_PHONE}?text=${message}`;
+        }
+        
+        // إعداد المستمعين لجميع أزرار الكمية
+        document.querySelectorAll('.quantity-control').forEach(control => {
+            const display = control.querySelector('.quantity-display');
+            const productKey = display.id.replace('quantity-', '');
+            
+            // 1. التأكد من أن الكمية المبدئية هي 0 وتحديث الرابط
+            display.textContent = 0;
+            updateWhatsAppLink(productKey);
+
+            // 2. إضافة مستمعي النقر على أزرار + و -
+            control.querySelectorAll('.quantity-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    let currentQuantity = parseInt(display.textContent);
+                    
+                    if (button.classList.contains('plus-btn')) {
+                        currentQuantity += 1;
+                    // التعديل: يتوقف العد التنازلي عند الصفر
+                    } else if (button.classList.contains('minus-btn') && currentQuantity > 0) {
+                        currentQuantity -= 1;
+                    }
+
+                    display.textContent = currentQuantity;
+                    updateWhatsAppLink(productKey);
+
+                    // تشغيل صوت النقر
+                    clickAudio.currentTime = 0;
+                    clickAudio.play();
+                });
+            });
+        });
+
+        // تشغيل Button Click عند الضغط على أي رابط واتساب (لضمان عمل الصوت حتى لو لم يتم تعديل الكمية)
+        const whatsappLinks = document.querySelectorAll('.whatsapp-link');
+        whatsappLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            clickAudio.play();
+          });
+        });
+    </script>
+</body>
+</html>

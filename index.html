@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بسبوسة أم حسن</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-circle" id="logo">
+                <img src="images/logo.jpg" alt="شعار بسبوسة أم حسن">
+                </div>
+        </div>
+
+        <h1 class="main-title">بسبوسة أم حسن</h1>
+        <p class="main-subtitle">أشهى أنواع البسبوسة الطازجة يومياً</p>
+    </header>
+
+    <a href="https://wa.me/966565046505" target="_blank" class="whatsapp-btn">💬 تواصل واتساب</a>
+    <br>
+    <a href="products.html" class="product-btn">🛒 تصفح المنتجات</a>
+
+    <footer>
+        <p>© 2025 بسبوسة أم حسن</p>
+    </footer>
+
+    <audio id="sparkleSound" src="sounds/magic-chime.mp3" preload="auto"></audio>
+    <audio id="clickSound" src="sounds/button-click.mp3" preload="auto"></audio>
+
+    <script>
+        const sparkleAudio = document.getElementById('sparkleSound');
+        const clickAudio = document.getElementById('clickSound');
+        const logo = document.getElementById('logo');
+        const whatsappButton = document.querySelector('.whatsapp-btn');
+        
+        // المتغير لتتبع حالة تشغيل صوت Magic Chime (يتم إعادة تعيينه مع كل تحميل صفحة)
+        let hasSparklePlayed = false; 
+
+        // دالة مخصصة لمحاولة تشغيل الصوت عند تحميل الصفحة
+        function tryPlaySparkleOnLoad() {
+            if (!hasSparklePlayed) {
+                sparkleAudio.play().then(() => {
+                    hasSparklePlayed = true; // تم التحديث عند نجاح التشغيل التلقائي
+                }).catch(e => {
+                    // التشغيل محظور، لكن سنسمح بمرة واحدة عند أول نقر على الشعار.
+                });
+            }
+        }
+
+        // 1. تشغيل Magic Chime عند فتح الصفحة (يحاول مرة واحدة)
+        window.addEventListener('load', () => {
+          tryPlaySparkleOnLoad();
+        });
+
+        // 2. تشغيل Magic Chime عند الضغط على الشعار (لضمان التشغيل في أول تفاعل)
+        logo.addEventListener('click', () => {
+            if (!hasSparklePlayed) {
+                sparkleAudio.currentTime = 0;
+                sparkleAudio.play();
+                hasSparklePlayed = true; // تم تشغيله، لن يعمل مرة أخرى حتى يتم تحديث الصفحة
+            }
+            // تشغيل صوت النقر بشكل منفصل
+            clickAudio.currentTime = 0;
+            clickAudio.play();
+        });
+        
+        // تشغيل Button Click عند الضغط على زر واتساب
+        whatsappButton.addEventListener('click', () => {
+          clickAudio.currentTime = 0;
+          clickAudio.play();
+        });
+    </script>
+</body>
+</html>
